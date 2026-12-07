@@ -336,17 +336,25 @@
         if (isDeadline) cls.push("is-deadline");
         if (hasSchool) cls.push("has-school");
         if (hasStudy) cls.push("has-study");
+        if (events.length) cls.push("has-events");
+
+        var items = "";
+        events.forEach(function (ev) {
+          items +=
+            '<span class="tt-chip tt-chip-' + ev.kind + '" title="' +
+            escapeHtml((ev.time ? ev.time + " · " : "") + ev.title) + '">' +
+            escapeHtml(shortTitle(ev.title)) +
+            "</span>";
+        });
 
         html +=
           '<button type="button" class="' + cls.join(" ") + '" data-date="' + toISO(day) + '"' +
           (inMonth ? "" : " disabled") + ">" +
+          '<span class="tt-cell-head">' +
           '<span class="tt-cell-num">' + day.getDate() + "</span>" +
-          (hasSchool || hasStudy
-            ? '<span class="tt-dots">' +
-              (hasSchool ? '<i class="dot-school"></i>' : "") +
-              (hasStudy ? '<i class="dot-study"></i>' : "") +
-              "</span>"
-            : "") +
+          (isDeadline ? '<span class="tt-cell-flag">deadline</span>' : "") +
+          "</span>" +
+          (items ? '<span class="tt-chip-list">' + items + "</span>" : "") +
           "</button>";
       });
       html += "</div></section>";
@@ -360,6 +368,16 @@
         document.getElementById("this-week").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
+  }
+
+  function shortTitle(title) {
+    var t = String(title || "");
+    /* Drop pairing notes so chips stay readable in the month grid. */
+    t = t.replace(/\s*\+.*$/, "");
+    t = t.replace(/\s*—.*$/, "");
+    t = t.replace(/\s*\(.*$/, "");
+    if (t.length > 36) t = t.slice(0, 34).replace(/\s+\S*$/, "") + "…";
+    return t;
   }
 
   function highlightCalendarDay(monday) {

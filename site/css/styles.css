@@ -1424,7 +1424,7 @@ img {
 .tt-month-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .tt-dow {
@@ -1438,15 +1438,24 @@ img {
 
 .tt-cell {
   position: relative;
-  min-height: 3.1rem;
-  padding: 0.35rem 0.3rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-height: 7.5rem;
+  padding: 0.45rem 0.4rem 0.5rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   color: var(--ink);
+  text-align: left;
   font: 600 0.85rem var(--font-ui);
   cursor: pointer;
   transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tt-cell.has-events {
+  min-height: 9.5rem;
 }
 
 .tt-cell:hover:not([disabled]) {
@@ -1459,11 +1468,12 @@ img {
   opacity: 0.35;
   cursor: default;
   background: transparent;
+  min-height: 3rem;
 }
 
 .tt-cell.is-today {
   border-color: var(--teal);
-  background: var(--teal-soft);
+  background: #f3fbfa;
 }
 
 .tt-cell.is-deadline {
@@ -1475,8 +1485,53 @@ img {
   background: #e7f5f4;
 }
 
+.tt-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
 .tt-cell-num {
   display: block;
+  font-size: 0.9rem;
+}
+
+.tt-cell-flag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.tt-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-height: 0;
+}
+
+.tt-chip {
+  display: block;
+  padding: 0.18rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-chip-study {
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+}
+
+.tt-chip-school {
+  background: #fde8e2;
+  color: #9a4633;
 }
 
 .tt-dots {
@@ -1705,9 +1760,22 @@ img {
     gap: 0.25rem;
   }
 
-  .tt-cell {
-    min-height: 2.6rem;
-    padding: 0.25rem;
-    font-size: 0.78rem;
+  .tt-month-grid {
+    gap: 0.3rem;
+  }
+
+  .tt-cell,
+  .tt-cell.has-events {
+    min-height: 5.8rem;
+    padding: 0.3rem 0.25rem;
+  }
+
+  .tt-chip {
+    font-size: 0.56rem;
+    padding: 0.12rem 0.25rem;
+  }
+
+  .tt-cell[disabled] {
+    min-height: 2.2rem;
   }
 }

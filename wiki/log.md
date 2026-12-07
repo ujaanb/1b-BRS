@@ -135,3 +135,9 @@ Allowed operations:
 - Created an Excel tracker listing all 93 BRS Study Hub lectures across 11 topics, with Yes/No columns for notes made, 1st/2nd round Anki, and practice questions.
 - Inserted blank spacer rows between topic blocks and added a homepage download button for the file.
 - Files touched: `site/downloads/brs-lecture-tracker.xlsx`, `site/index.html`, `site/css/styles.css`, `wiki/log.md`.
+
+## [2026-12-07] meta | Remove site password gate
+
+- Removed the client-side username/password gate that prompted on every page load.
+- Deleted `site/js/auth.js` and stripped its `<script>` include from all HTML pages.
+- Files touched: `site/js/auth.js` (deleted), `site/**/*.html`, `wiki/log.md`.

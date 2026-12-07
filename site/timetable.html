@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=tt2" />
 </head>
 <body>
   <header class="site-header">
@@ -26,36 +26,18 @@
     <p class="hero-kicker">Plan · Review · Repeat</p>
     <h1 class="page-title">Study Timetable</h1>
     <p class="page-lead">
-      Topics to finish by <strong>4 January 2027</strong>, a calendar of school
-      lectures and study blocks, and a weekly intake so new lectures get
-      scheduled around your evenings and weekends.
+      Day-by-day revision plan through <strong>4 January 2027</strong>.
+      Weekday evenings after 8pm · weekends after midday.
     </p>
     <p class="tt-status" id="tt-hero-status"></p>
 
-    <section class="panel tt-panel" id="assumptions">
-      <p class="section-label">Scheduling rules</p>
-      <h2>How weeks get planned</h2>
-      <ul class="tt-assumptions" id="tt-assumptions"></ul>
-    </section>
-
-    <section class="panel tt-panel" id="goals">
-      <p class="section-label">Deadline · 4 Jan 2027</p>
-      <h2>Topics to finish</h2>
-      <div id="tt-goals"></div>
-    </section>
-
-    <section class="panel tt-panel" id="calendar">
-      <p class="section-label">Overview</p>
-      <h2>Revision calendar · to 4 Jan</h2>
-      <p class="tt-legend">
-        <span><i class="dot-study"></i> Study / revision lecture</span>
-        <span><i class="dot-school"></i> School lecture</span>
-        <span class="tt-legend-deadline">4 Jan deadline</span>
+    <section class="panel tt-panel" id="agenda">
+      <p class="section-label">Revision plan</p>
+      <h2>What to study each day</h2>
+      <p class="tt-muted" style="margin:0.2rem 0 1rem">
+        Every lecture from now until the deadline, listed by day. Green = revision block.
       </p>
-      <p class="tt-muted" style="margin:0 0 1rem">
-        Each day shows the lectures planned for that session. Click a day for full times and links.
-      </p>
-      <div id="tt-calendar" class="tt-calendar"></div>
+      <div id="tt-agenda" class="tt-agenda"></div>
     </section>
 
     <section class="panel tt-panel" id="this-week">
@@ -76,13 +58,40 @@
       <div class="tt-week-grid" id="tt-week-body"></div>
     </section>
 
+    <section class="panel tt-panel" id="calendar">
+      <p class="section-label">Overview</p>
+      <h2>Month calendar</h2>
+      <p class="tt-legend">
+        <span><i class="dot-study"></i> Study / revision lecture</span>
+        <span><i class="dot-school"></i> School lecture</span>
+        <span class="tt-legend-deadline">4 Jan deadline</span>
+      </p>
+      <div id="tt-calendar" class="tt-calendar"></div>
+    </section>
+
+    <section class="panel tt-panel" id="assumptions">
+      <p class="section-label">Scheduling rules</p>
+      <h2>How weeks get planned</h2>
+      <ul class="tt-assumptions" id="tt-assumptions"></ul>
+    </section>
+
+    <section class="panel tt-panel" id="goals">
+      <details class="tt-goals-details">
+        <summary>
+          <span class="section-label">Deadline · 4 Jan 2027</span>
+          <strong>All 68 topics</strong>
+          <span class="tt-muted">Tap to expand the full checklist</span>
+        </summary>
+        <div id="tt-goals"></div>
+      </details>
+    </section>
+
     <section class="panel tt-panel" id="weekly-intake">
       <p class="section-label">Weekly ritual</p>
       <h2>Input this week’s school lectures</h2>
       <p class="tt-intake-lead">
         Each week, list the lectures happening in school. Copy the prompt below
-        into Cursor chat — I’ll build the study timetable around them, update
-        this page, and push it live.
+        into Cursor chat — I’ll reshape the revision plan around them and push it live.
       </p>
 
       <div class="tt-intake-grid">
@@ -120,7 +129,7 @@ Fri 09:00–10:00 — Psychiatry tutorial"></textarea>
     Phase 1B BRS · Imperial College London · Personal study timetable
   </footer>
 
-  <script src="js/timetable-data.js"></script>
-  <script src="js/timetable.js"></script>
+  <script src="js/timetable-data.js?v=tt2"></script>
+  <script src="js/timetable.js?v=tt2"></script>
 </body>
 </html>

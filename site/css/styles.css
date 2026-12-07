@@ -1779,3 +1779,122 @@ img {
     min-height: 2.2rem;
   }
 }
+
+/* —— Day-by-day agenda —— */
+.tt-agenda {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tt-agenda-day {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tt-agenda-day.is-today {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal-soft);
+  background: #f3fbfa;
+}
+
+.tt-agenda-day.is-deadline {
+  box-shadow: inset 0 0 0 2px var(--coral);
+}
+
+.tt-agenda-day.is-past {
+  opacity: 0.72;
+}
+
+.tt-agenda-day header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-ui);
+}
+
+.tt-agenda-date {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.tt-agenda-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.tt-agenda-tag.is-deadline-tag {
+  color: #9a4633;
+  background: #fde8e2;
+}
+
+.tt-agenda-day ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tt-agenda-item {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  font-family: var(--font-ui);
+}
+
+.tt-agenda-study {
+  background: var(--teal-soft);
+  border-left: 3px solid var(--teal);
+}
+
+.tt-agenda-school {
+  background: #fde8e2;
+  border-left: 3px solid var(--coral);
+}
+
+.tt-agenda-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.tt-goals-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.tt-goals-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tt-goals-details summary strong {
+  font: 650 1.35rem var(--font-display);
+  color: var(--ink);
+}
+
+.tt-goals-details[open] summary {
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .tt-agenda-item {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

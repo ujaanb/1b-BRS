@@ -132,6 +132,69 @@
       (daysLeft >= 0 ? daysLeft + " days to deadline" : "deadline passed");
   }
 
+  function planStartDate() {
+    var weeks = data.weeks || [];
+    if (!weeks.length) return startOfWeek(new Date());
+    var first = weeks[0].start;
+    weeks.forEach(function (w) {
+      if (w.start < first) first = w.start;
+    });
+    return parseISO(first);
+  }
+
+  function renderAgenda() {
+    var el = document.getElementById("tt-agenda");
+    if (!el) return;
+
+    var deadline = parseISO(data.meta.deadline);
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var cursor = planStartDate();
+    var html = "";
+    var any = false;
+
+    while (cursor <= deadline) {
+      var events = eventsOn(cursor);
+      if (events.length) {
+        any = true;
+        var isToday = sameDay(cursor, today);
+        var isDeadline = sameDay(cursor, deadline);
+        var isPast = cursor < today;
+        html +=
+          '<article class="tt-agenda-day' +
+          (isToday ? " is-today" : "") +
+          (isDeadline ? " is-deadline" : "") +
+          (isPast ? " is-past" : "") +
+          '" id="agenda-' + toISO(cursor) + '">' +
+          "<header>" +
+          '<span class="tt-agenda-date">' + formatShort(cursor) + "</span>" +
+          (isToday ? '<span class="tt-agenda-tag">today</span>' : "") +
+          (isDeadline ? '<span class="tt-agenda-tag is-deadline-tag">deadline</span>' : "") +
+          "</header><ul>";
+
+        events.forEach(function (ev) {
+          var title = ev.href
+            ? '<a href="' + ev.href + '">' + escapeHtml(ev.title) + "</a>"
+            : escapeHtml(ev.title);
+          html +=
+            '<li class="tt-agenda-item tt-agenda-' + ev.kind + '">' +
+            (ev.time ? '<span class="tt-time">' + escapeHtml(ev.time) + "</span>" : "") +
+            '<span class="tt-agenda-title">' + title + "</span>" +
+            (ev.detail ? '<span class="tt-event-detail">' + escapeHtml(ev.detail) + "</span>" : "") +
+            "</li>";
+        });
+        html += "</ul></article>";
+      }
+      cursor = addDays(cursor, 1);
+    }
+
+    if (!any) {
+      el.innerHTML = '<div class="tt-empty"><p>No revision sessions scheduled yet.</p></div>';
+      return;
+    }
+    el.innerHTML = html;
+  }
+
   function renderAssumptions() {
     var el = document.getElementById("tt-assumptions");
     if (!el) return;
@@ -482,6 +545,7 @@
     renderHero();
     renderAssumptions();
     renderGoals();
+    renderAgenda();
     renderCalendar();
     renderWeek(startOfWeek(new Date()));
     setupIntake();

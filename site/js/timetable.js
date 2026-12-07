@@ -121,7 +121,7 @@
     if (data.meta.status === "awaiting-topics" || stats.total === 0) {
       el.innerHTML =
         "<strong>Ready for your topic list.</strong> " +
-        "Once you send the topics to finish by 2 January, they appear here and get scheduled into weekly plans.";
+        "Once you send the topics to finish by 4 January, they appear here and get scheduled into weekly plans.";
       return;
     }
 
@@ -153,7 +153,7 @@
       el.innerHTML =
         '<div class="tt-empty">' +
         "<p>No goals loaded yet.</p>" +
-        "<p>Paste your topic list in Cursor (this chat) and I’ll add them here with a path to 2 January.</p>" +
+        "<p>Paste your topic list in Cursor (this chat) and I’ll add them here with a path to 4 January.</p>" +
         "</div>";
       return;
     }

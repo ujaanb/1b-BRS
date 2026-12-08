@@ -9,12 +9,45 @@
   }
 
   var DRAFT_KEY = "brs-timetable-week-draft";
+  var DONE_KEY = "brs-timetable-completed";
   var DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var DAY_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
   ];
+
+  function readCompleted() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(DONE_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function writeCompleted(map) {
+    try {
+      localStorage.setItem(DONE_KEY, JSON.stringify(map));
+    } catch (err) {
+      /* storage blocked */
+    }
+  }
+
+  function effectiveStatus(goal) {
+    var completed = readCompleted();
+    if (goal && goal.id && completed[goal.id]) return "completed";
+    if (goal && goal.status === "done") return "completed";
+    if (goal && goal.status === "in-progress") return "in-progress";
+    return "pending";
+  }
+
+  function setGoalCompleted(id, done) {
+    var map = readCompleted();
+    if (done) map[id] = true;
+    else delete map[id];
+    writeCompleted(map);
+  }
 
   function parseISO(iso) {
     var parts = iso.split("-").map(Number);
@@ -71,9 +104,15 @@
 
   function goalStats() {
     var goals = data.goals || [];
-    var done = goals.filter(function (g) { return g.status === "done"; }).length;
-    var active = goals.filter(function (g) { return g.status === "in-progress"; }).length;
-    var pending = goals.filter(function (g) { return g.status === "pending"; }).length;
+    var done = 0;
+    var active = 0;
+    var pending = 0;
+    goals.forEach(function (g) {
+      var status = effectiveStatus(g);
+      if (status === "completed") done += 1;
+      else if (status === "in-progress") active += 1;
+      else pending += 1;
+    });
     return { total: goals.length, done: done, active: active, pending: pending };
   }
 
@@ -221,21 +260,48 @@
       return;
     }
 
-    var html = '<ul class="tt-goal-list">';
+    var html =
+      '<p class="tt-goals-hint">Tick a box when you finish a lecture. Progress is saved on this device.</p>' +
+      '<ul class="tt-goal-list">';
     goals.forEach(function (g) {
-      var status = g.status || "pending";
+      var status = effectiveStatus(g);
+      var checked = status === "completed";
       var link = g.href
-        ? '<a href="' + g.href + '">' + (g.name || g.id) + "</a>"
-        : (g.name || g.id);
+        ? '<a href="' + g.href + '">' + escapeHtml(g.name || g.id) + "</a>"
+        : escapeHtml(g.name || g.id);
       html +=
-        '<li class="tt-goal tt-goal-' + status + '">' +
-        '<span class="tt-goal-status">' + status.replace("-", " ") + "</span>" +
+        '<li class="tt-goal tt-goal-' + status + '" data-goal-id="' + escapeHtml(g.id) + '">' +
+        '<label class="tt-goal-check">' +
+        '<input type="checkbox" class="tt-goal-checkbox"' +
+        (checked ? " checked" : "") +
+        ' data-goal-id="' + escapeHtml(g.id) + '" />' +
+        '<span class="tt-goal-status">' + (checked ? "completed" : status.replace("-", " ")) + "</span>" +
+        "</label>" +
         '<span class="tt-goal-name">' + link + "</span>" +
-        (g.topic ? '<span class="tt-goal-topic">' + g.topic + "</span>" : "") +
+        (g.topic ? '<span class="tt-goal-topic">' + escapeHtml(g.topic) + "</span>" : "") +
         "</li>";
     });
     html += "</ul>";
     el.innerHTML = html;
+
+    el.querySelectorAll(".tt-goal-checkbox").forEach(function (box) {
+      box.addEventListener("change", function () {
+        var id = box.getAttribute("data-goal-id");
+        setGoalCompleted(id, box.checked);
+        renderGoals();
+        renderHero();
+        updateGoalsSummary();
+      });
+    });
+
+    updateGoalsSummary();
+  }
+
+  function updateGoalsSummary() {
+    var summary = document.querySelector(".tt-goals-details summary strong");
+    if (!summary) return;
+    var stats = goalStats();
+    summary.textContent = stats.done + " / " + stats.total + " topics completed";
   }
 
   function renderWeekNav(monday) {

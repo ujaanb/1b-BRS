@@ -22,7 +22,7 @@ window.BRS_TIMETABLE = {
       { start: "17:00", end: "18:30" }
     ],
     notes:
-      "This plan is weekends only, after midday, through 15 March 2027. Completed lectures stay ticked on the checklist and drop off the calendar. Weekday evenings stay free unless school lectures are added later."
+      "This plan is weekends only, after midday, through 15 March 2027. It covers the 34 unfinished lectures from the original CV, Neuro, Endo, Pharm, and Psychiatry checklist. Extra BRS topics stay on the checklist but are not scheduled yet. Ticked lectures drop off the calendar."
   },
 
   topicLabels: {
@@ -155,143 +155,118 @@ window.BRS_TIMETABLE = {
       studyBlocks: [
         { day: "Sat", start: "12:00", end: "14:00", focus: "Structural Heart Diseases I", type: "notes", topicId: "structural-heart-i", href: "topics/cardiovascular-and-resp/structural-heart-i.html" },
         { day: "Sat", start: "14:30", end: "16:30", focus: "Structural Heart Disease II", type: "notes", topicId: "structural-heart-ii", href: "topics/cardiovascular-and-resp/structural-heart-ii.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Asthma & Respiratory Immunology", type: "notes", topicId: "asthma-respiratory-immunology", href: "topics/cardiovascular-and-resp/asthma-respiratory-immunology.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Respiratory Failure", type: "notes", topicId: "respiratory-failure", href: "topics/cardiovascular-and-resp/respiratory-failure.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Lung Cancer", type: "notes", topicId: "lung-cancer", href: "topics/cardiovascular-and-resp/lung-cancer.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Cardiomyopathies", type: "notes", topicId: "cardiomyopathies", href: "topics/cardiovascular-and-resp/cardiomyopathies.html" }
+        { day: "Sun", start: "12:00", end: "14:00", focus: "Asthma & Respiratory Immunology", type: "notes", topicId: "asthma-respiratory-immunology", href: "topics/cardiovascular-and-resp/asthma-respiratory-immunology.html" },
+        { day: "Sun", start: "14:30", end: "16:30", focus: "Respiratory Failure", type: "notes", topicId: "respiratory-failure", href: "topics/cardiovascular-and-resp/respiratory-failure.html" }
       ]
     },
     {
       id: "2027-W01",
       start: "2027-01-04",
-      notes: "Weekend revision 9 Jan–10 Jan: Cardiovascular & Resp, Neurology & Neuroscience.",
+      notes: "Weekend revision 9 Jan–10 Jan: Cardiovascular & Resp.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Atherosclerosis", type: "notes", topicId: "atherosclerosis", href: "topics/cardiovascular-and-resp/atherosclerosis.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Haemostasis", type: "notes", topicId: "haemostasis", href: "topics/cardiovascular-and-resp/haemostasis.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Vascular Endothelium", type: "notes", topicId: "vascular-endothelium", href: "topics/cardiovascular-and-resp/vascular-endothelium.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Respiratory Tract Infections & Immunity", type: "notes", topicId: "respiratory-tract-infections", href: "topics/cardiovascular-and-resp/respiratory-tract-infections.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Restrictive Lung Disease", type: "notes", topicId: "restrictive-lung-disease", href: "topics/cardiovascular-and-resp/restrictive-lung-disease.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Cortical Organisation & Function I", type: "notes", topicId: "cortical-organisation-i", href: "topics/neurology-and-neuroscience/cortical-organisation-i.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Lung Cancer", type: "notes", topicId: "lung-cancer", href: "topics/cardiovascular-and-resp/lung-cancer.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Cardiomyopathies", type: "notes", topicId: "cardiomyopathies", href: "topics/cardiovascular-and-resp/cardiomyopathies.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Atherosclerosis", type: "notes", topicId: "atherosclerosis", href: "topics/cardiovascular-and-resp/atherosclerosis.html" }
       ]
     },
     {
       id: "2027-W02",
       start: "2027-01-11",
-      notes: "Weekend revision 16 Jan–17 Jan: Neurology & Neuroscience.",
+      notes: "Weekend revision 16 Jan–17 Jan: Cardiovascular & Resp.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Cortical Organisation & Function II", type: "notes", topicId: "cortical-organisation-ii", href: "topics/neurology-and-neuroscience/cortical-organisation-ii.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Motor Control & Movement Disorders I", type: "notes", topicId: "motor-control-i", href: "topics/neurology-and-neuroscience/motor-control-i.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Motor Control & Movement Disorders II", type: "notes", topicId: "motor-control-ii", href: "topics/neurology-and-neuroscience/motor-control-ii.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Auditory & Vestibular Systems I–II", type: "notes", topicId: "auditory-vestibular-i-ii", href: "topics/neurology-and-neuroscience/auditory-vestibular-i-ii.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Auditory & Vestibular Systems III", type: "notes", topicId: "auditory-vestibular-iii", href: "topics/neurology-and-neuroscience/auditory-vestibular-iii.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Dementia I", type: "notes", topicId: "dementia-i", href: "topics/neurology-and-neuroscience/dementia-i.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Haemostasis", type: "notes", topicId: "haemostasis", href: "topics/cardiovascular-and-resp/haemostasis.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Vascular Endothelium", type: "notes", topicId: "vascular-endothelium", href: "topics/cardiovascular-and-resp/vascular-endothelium.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Respiratory Tract Infections & Immunity", type: "notes", topicId: "respiratory-tract-infections", href: "topics/cardiovascular-and-resp/respiratory-tract-infections.html" }
       ]
     },
     {
       id: "2027-W03",
       start: "2027-01-18",
-      notes: "Weekend revision 23 Jan–24 Jan: Neurology & Neuroscience, Endocrinology.",
+      notes: "Weekend revision 23 Jan–24 Jan: Cardiovascular & Resp, Neurology & Neuroscience.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Visual System I", type: "notes", topicId: "visual-system-i", href: "topics/neurology-and-neuroscience/visual-system-i.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Visual System II", type: "notes", topicId: "visual-system-ii", href: "topics/neurology-and-neuroscience/visual-system-ii.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Infertility I", type: "notes", topicId: "infertility-i", href: "topics/endocrinology/infertility-i.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Reproductive Treatments", type: "notes", topicId: "reproductive-treatments", href: "topics/endocrinology/reproductive-treatments.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Obesity", type: "notes", topicId: "obesity", href: "topics/endocrinology/obesity.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Diabetes Complications I", type: "notes", topicId: "diabetes-complications-i", href: "topics/endocrinology/diabetes-complications-i.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Restrictive Lung Disease", type: "notes", topicId: "restrictive-lung-disease", href: "topics/cardiovascular-and-resp/restrictive-lung-disease.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Cortical Organisation & Function I", type: "notes", topicId: "cortical-organisation-i", href: "topics/neurology-and-neuroscience/cortical-organisation-i.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Cortical Organisation & Function II", type: "notes", topicId: "cortical-organisation-ii", href: "topics/neurology-and-neuroscience/cortical-organisation-ii.html" }
       ]
     },
     {
       id: "2027-W04",
       start: "2027-01-25",
-      notes: "Weekend revision 30 Jan–31 Jan: Pharmacology & Therapeutics, Psychiatry.",
+      notes: "Weekend revision 30 Jan–31 Jan: Neurology & Neuroscience.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Pharmacology of Parkinson's Disease", type: "notes", topicId: "pharmacology-of-parkinsons-disease", href: "topics/pharmacology-and-therapeutics/pharmacology-of-parkinsons-disease.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Psychiatry and Physical Health", type: "notes", topicId: "psychiatry-physical-health", href: "topics/psychiatry/psychiatry-physical-health.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Psychosis", type: "notes", topicId: "psychosis", href: "topics/psychiatry/psychosis.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Mood Disorders", type: "notes", topicId: "mood-disorders", href: "topics/psychiatry/mood-disorders.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Mood Disorders — Tutorial", type: "notes", topicId: "mood-disorders-tutorial", href: "topics/psychiatry/mood-disorders-tutorial.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Substance Use & Addiction", type: "notes", topicId: "substance-use-addiction", href: "topics/psychiatry/substance-use-addiction.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Motor Control & Movement Disorders I", type: "notes", topicId: "motor-control-i", href: "topics/neurology-and-neuroscience/motor-control-i.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Motor Control & Movement Disorders II", type: "notes", topicId: "motor-control-ii", href: "topics/neurology-and-neuroscience/motor-control-ii.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Auditory & Vestibular Systems I–II", type: "notes", topicId: "auditory-vestibular-i-ii", href: "topics/neurology-and-neuroscience/auditory-vestibular-i-ii.html" }
       ]
     },
     {
       id: "2027-W05",
       start: "2027-02-01",
-      notes: "Weekend revision 6 Feb–7 Feb: Psychiatry, Dermatology.",
+      notes: "Weekend revision 6 Feb–7 Feb: Neurology & Neuroscience.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Substance Misuse Tutorial", type: "notes", topicId: "substance-misuse-tutorial", href: "topics/psychiatry/substance-misuse-tutorial.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Psychopharmacology", type: "notes", topicId: "psychopharmacology", href: "topics/psychiatry/psychopharmacology.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Psychiatry Through the Lifecourse", type: "notes", topicId: "psychiatry-lifecourse", href: "topics/psychiatry/psychiatry-lifecourse.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Eating Disorders", type: "notes", topicId: "eating-disorders", href: "topics/psychiatry/eating-disorders.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "The Skin in Systemic Disease", type: "notes", topicId: "skin-systemic-disease", href: "topics/dermatology/skin-systemic-disease.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Infections and Infestations of the Skin", type: "notes", topicId: "infections-infestations", href: "topics/dermatology/infections-infestations.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Auditory & Vestibular Systems III", type: "notes", topicId: "auditory-vestibular-iii", href: "topics/neurology-and-neuroscience/auditory-vestibular-iii.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Dementia I", type: "notes", topicId: "dementia-i", href: "topics/neurology-and-neuroscience/dementia-i.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Visual System I", type: "notes", topicId: "visual-system-i", href: "topics/neurology-and-neuroscience/visual-system-i.html" }
       ]
     },
     {
       id: "2027-W06",
       start: "2027-02-08",
-      notes: "Weekend revision 13 Feb–14 Feb: Dermatology, Gastroenterology.",
+      notes: "Weekend revision 13 Feb–14 Feb: Neurology & Neuroscience, Endocrinology.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Skin Cancer", type: "notes", topicId: "skin-cancer", href: "topics/dermatology/skin-cancer.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "Upper Gastrointestinal Tract", type: "notes", topicId: "upper-gi-tract", href: "topics/gastroenterology/upper-gi-tract.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Appetite", type: "notes", topicId: "appetite", href: "topics/gastroenterology/appetite.html" },
-        { day: "Sun", start: "12:00", end: "14:00", focus: "Abdominal Pain", type: "notes", topicId: "abdominal-pain", href: "topics/gastroenterology/abdominal-pain.html" },
-        { day: "Sun", start: "14:30", end: "16:30", focus: "Immunology of the Gut", type: "notes", topicId: "gut-immunology", href: "topics/gastroenterology/gut-immunology.html" },
-        { day: "Sun", start: "17:00", end: "18:30", focus: "Malnutrition and Nutritional Assessment", type: "notes", topicId: "malnutrition-nutrition", href: "topics/gastroenterology/malnutrition-nutrition.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Visual System II", type: "notes", topicId: "visual-system-ii", href: "topics/neurology-and-neuroscience/visual-system-ii.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Infertility I", type: "notes", topicId: "infertility-i", href: "topics/endocrinology/infertility-i.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Reproductive Treatments", type: "notes", topicId: "reproductive-treatments", href: "topics/endocrinology/reproductive-treatments.html" }
       ]
     },
     {
       id: "2027-W07",
       start: "2027-02-15",
-      notes: "Weekend revision 20 Feb–21 Feb: Gastroenterology, MSK & Rheumatology.",
+      notes: "Weekend revision 20 Feb–21 Feb: Endocrinology, Pharmacology & Therapeutics.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:00", focus: "Gastrointestinal Cancers I", type: "notes", topicId: "gi-cancers-i", href: "topics/gastroenterology/gi-cancers-i.html" },
-        { day: "Sat", start: "14:30", end: "16:30", focus: "General Surgery in the GI Tract", type: "notes", topicId: "general-surgery-gi", href: "topics/gastroenterology/general-surgery-gi.html" },
-        { day: "Sat", start: "17:00", end: "18:30", focus: "Surgical Management of the GI Tract", type: "notes", topicId: "surgical-management-gi", href: "topics/gastroenterology/surgical-management-gi.html" },
-        { day: "Sun", start: "12:00", end: "14:30", focus: "Management of Specific Fractures", type: "notes", topicId: "specific-fractures", href: "topics/msk-and-rheumatology/specific-fractures.html" },
-        { day: "Sun", start: "15:00", end: "18:00", focus: "Back Pain", type: "notes", topicId: "back-pain", href: "topics/msk-and-rheumatology/back-pain.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Obesity", type: "notes", topicId: "obesity", href: "topics/endocrinology/obesity.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Diabetes Complications I", type: "notes", topicId: "diabetes-complications-i", href: "topics/endocrinology/diabetes-complications-i.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Pharmacology of Parkinson's Disease", type: "notes", topicId: "pharmacology-of-parkinsons-disease", href: "topics/pharmacology-and-therapeutics/pharmacology-of-parkinsons-disease.html" }
       ]
     },
     {
       id: "2027-W08",
       start: "2027-02-22",
-      notes: "Weekend revision 27 Feb–28 Feb: MSK & Rheumatology, Urology & Renal.",
+      notes: "Weekend revision 27 Feb–28 Feb: Psychiatry.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:30", focus: "Rheumatoid & Other Inflammatory Arthritis", type: "notes", topicId: "inflammatory-arthritis", href: "topics/msk-and-rheumatology/inflammatory-arthritis.html" },
-        { day: "Sat", start: "15:00", end: "18:00", focus: "Lupus & Related Connective Tissue Disease", type: "notes", topicId: "lupus-connective-tissue", href: "topics/msk-and-rheumatology/lupus-connective-tissue.html" },
-        { day: "Sun", start: "12:00", end: "14:30", focus: "Sodium and Potassium Balance", type: "notes", topicId: "sodium-potassium-balance", href: "topics/urology-and-renal/sodium-potassium-balance.html" },
-        { day: "Sun", start: "15:00", end: "18:00", focus: "Water and Acid–Base Balance", type: "notes", topicId: "water-acid-base", href: "topics/urology-and-renal/water-acid-base.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Psychiatry and Physical Health", type: "notes", topicId: "psychiatry-physical-health", href: "topics/psychiatry/psychiatry-physical-health.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Psychosis", type: "notes", topicId: "psychosis", href: "topics/psychiatry/psychosis.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Mood Disorders", type: "notes", topicId: "mood-disorders", href: "topics/psychiatry/mood-disorders.html" }
       ]
     },
     {
       id: "2027-W09",
       start: "2027-03-01",
-      notes: "Weekend revision 6 Mar–7 Mar: Urology & Renal, Development & Aging.",
+      notes: "Weekend revision 6 Mar–7 Mar: Psychiatry.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:30", focus: "Urological Cancers I", type: "notes", topicId: "urological-cancers", href: "topics/urology-and-renal/urological-cancers.html" },
-        { day: "Sat", start: "15:00", end: "18:00", focus: "CKD and Renal Failure", type: "notes", topicId: "ckd-renal-failure", href: "topics/urology-and-renal/ckd-renal-failure.html" },
-        { day: "Sun", start: "12:00", end: "14:30", focus: "Incontinence & LUTS", type: "notes", topicId: "incontinence-luts", href: "topics/urology-and-renal/incontinence-luts.html" },
-        { day: "Sun", start: "15:00", end: "18:00", focus: "Disorders of Pregnancy & Parturition I–II", type: "notes", topicId: "disorders-of-pregnancy", href: "topics/development-and-aging/disorders-of-pregnancy.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Mood Disorders — Tutorial", type: "notes", topicId: "mood-disorders-tutorial", href: "topics/psychiatry/mood-disorders-tutorial.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Substance Use & Addiction", type: "notes", topicId: "substance-use-addiction", href: "topics/psychiatry/substance-use-addiction.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Substance Misuse Tutorial", type: "notes", topicId: "substance-misuse-tutorial", href: "topics/psychiatry/substance-misuse-tutorial.html" }
       ]
     },
     {
       id: "2027-W10",
       start: "2027-03-08",
-      notes: "Weekend revision 13 Mar–14 Mar: Development & Aging, Population Health.",
+      notes: "Weekend revision 13 Mar–14 Mar: Psychiatry.",
       schoolLectures: [],
       studyBlocks: [
-        { day: "Sat", start: "12:00", end: "14:30", focus: "Early Environmental & Biological Impacts", type: "notes", topicId: "early-environmental-impacts", href: "topics/development-and-aging/early-environmental-impacts.html" },
-        { day: "Sat", start: "15:00", end: "18:00", focus: "Postnatal & Child Development", type: "notes", topicId: "postnatal-child-development", href: "topics/development-and-aging/postnatal-child-development.html" },
-        { day: "Sun", start: "12:00", end: "14:30", focus: "Population Health 1", type: "notes", topicId: "population-health-1", href: "topics/population-health/population-health-1.html" },
-        { day: "Sun", start: "15:00", end: "18:00", focus: "Population Health 2", type: "notes", topicId: "population-health-2", href: "topics/population-health/population-health-2.html" }
+        { day: "Sat", start: "12:00", end: "14:00", focus: "Psychopharmacology", type: "notes", topicId: "psychopharmacology", href: "topics/psychiatry/psychopharmacology.html" },
+        { day: "Sat", start: "14:30", end: "16:30", focus: "Psychiatry Through the Lifecourse", type: "notes", topicId: "psychiatry-lifecourse", href: "topics/psychiatry/psychiatry-lifecourse.html" },
+        { day: "Sun", start: "12:00", end: "14:30", focus: "Eating Disorders", type: "notes", topicId: "eating-disorders", href: "topics/psychiatry/eating-disorders.html" }
       ]
     }
   ]

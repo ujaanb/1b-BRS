@@ -136,16 +136,31 @@
     });
     (week.studyBlocks || []).forEach(function (block) {
       if (block.day === dayName) {
+        if (block.topicId && readCompleted()[block.topicId]) return;
         events.push({
           kind: "study",
           time: (block.start || "") + (block.end ? "–" + block.end : ""),
           title: block.focus || "Study",
           detail: block.type || "",
-          href: block.href || ""
+          href: block.href || "",
+          topicId: block.topicId || ""
         });
       }
     });
     return events;
+  }
+
+  function topicLabel(slug) {
+    if (data.topicLabels && data.topicLabels[slug]) return data.topicLabels[slug];
+    return String(slug || "").replace(/-/g, " ");
+  }
+
+  function refreshPlan() {
+    renderAgenda();
+    renderCalendar();
+    var label = document.getElementById("tt-week-label");
+    var mondayISO = label && label.dataset.monday;
+    renderWeek(mondayISO ? parseISO(mondayISO) : startOfWeek(new Date()));
   }
 
   function renderHero() {
@@ -160,7 +175,7 @@
     if (data.meta.status === "awaiting-topics" || stats.total === 0) {
       el.innerHTML =
         "<strong>Ready for your topic list.</strong> " +
-        "Once you send the topics to finish by 10 January, they appear here and get scheduled into weekly plans.";
+        "Once you send the topics to finish by 15 March, they appear here and get scheduled into weekend plans.";
       return;
     }
 
@@ -239,10 +254,11 @@
     if (!el) return;
     var a = data.assumptions;
     el.innerHTML =
-      "<li><strong>Weekdays:</strong> study after " + a.weekdayStudyAfter +
-      " (default " + a.weekdayDefaultBlocks.map(function (b) { return b.start + "–" + b.end; }).join(", ") + ")</li>" +
-      "<li><strong>Weekends:</strong> study after " + a.weekendStudyAfter +
-      " (default " + a.weekendDefaultBlocks.map(function (b) { return b.start + "–" + b.end; }).join(" and ") + ")</li>" +
+      "<li><strong>This plan:</strong> remaining lectures are scheduled on weekends only, after " +
+      a.weekendStudyAfter + ".</li>" +
+      "<li><strong>Weekend slots:</strong> " +
+      a.weekendDefaultBlocks.map(function (b) { return b.start + "–" + b.end; }).join(", ") +
+      " (two longer blocks on lighter weekends).</li>" +
       "<li>" + a.notes + "</li>";
   }
 
@@ -255,15 +271,24 @@
       el.innerHTML =
         '<div class="tt-empty">' +
         "<p>No goals loaded yet.</p>" +
-        "<p>Paste your topic list in Cursor (this chat) and I’ll add them here with a path to 10 January.</p>" +
+        "<p>Paste your topic list in Cursor (this chat) and I’ll add them here with a path to 15 March.</p>" +
         "</div>";
       return;
     }
 
     var html =
-      '<p class="tt-goals-hint">Tick a box when you finish a lecture. Progress is saved on this device.</p>' +
-      '<ul class="tt-goal-list">';
+      '<p class="tt-goals-hint">Tick a box when you finish a lecture. Progress is saved on this device. Completed lectures drop off the weekend plan.</p>';
+
+    var currentTopic = null;
     goals.forEach(function (g) {
+      if (g.topic !== currentTopic) {
+        if (currentTopic !== null) html += "</ul></section>";
+        currentTopic = g.topic;
+        html +=
+          '<section class="tt-goal-group">' +
+          "<h3>" + escapeHtml(topicLabel(g.topic)) + "</h3>" +
+          '<ul class="tt-goal-list">';
+      }
       var status = effectiveStatus(g);
       var checked = status === "completed";
       var link = g.href
@@ -278,10 +303,9 @@
         '<span class="tt-goal-status">' + (checked ? "completed" : status.replace("-", " ")) + "</span>" +
         "</label>" +
         '<span class="tt-goal-name">' + link + "</span>" +
-        (g.topic ? '<span class="tt-goal-topic">' + escapeHtml(g.topic) + "</span>" : "") +
         "</li>";
     });
-    html += "</ul>";
+    if (currentTopic !== null) html += "</ul></section>";
     el.innerHTML = html;
 
     el.querySelectorAll(".tt-goal-checkbox").forEach(function (box) {
@@ -291,6 +315,7 @@
         renderGoals();
         renderHero();
         updateGoalsSummary();
+        refreshPlan();
       });
     });
 
@@ -298,10 +323,10 @@
   }
 
   function updateGoalsSummary() {
-    var summary = document.querySelector(".tt-goals-details summary strong");
-    if (!summary) return;
+    var heading = document.getElementById("tt-goals-heading");
+    if (!heading) return;
     var stats = goalStats();
-    summary.textContent = stats.done + " / " + stats.total + " topics completed";
+    heading.textContent = stats.done + " / " + stats.total + " topics completed";
   }
 
   function renderWeekNav(monday) {
@@ -430,7 +455,7 @@
     if (!el) return;
 
     var deadline = parseISO(data.meta.deadline);
-    var startMonth = new Date(2026, 11, 1); /* Dec 2026 */
+    var startMonth = new Date(2027, 0, 1); /* Jan 2027 */
     var months = [];
     var cursor = new Date(startMonth);
     while (cursor.getFullYear() < deadline.getFullYear() ||

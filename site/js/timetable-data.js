@@ -162,8 +162,13 @@ window.BRS_TIMETABLE = {
     {
       id: "2027-W01",
       start: "2027-01-04",
-      notes: "Weekend revision 9 Jan–10 Jan: Cardiovascular & Resp.",
-      schoolLectures: [],
+      notes: "School GI lectures Wed and Fri mornings. Evenings stay free after 8pm. Weekend revision 9–10 Jan stays on Cardiovascular & Resp.",
+      schoolLectures: [
+        { day: "Wed", time: "09:00–10:00", title: "Upper GI Tract" },
+        { day: "Wed", time: "10:00–11:00", title: "Appetite" },
+        { day: "Fri", time: "10:00–11:00", title: "Disorders of the Upper GI tract" },
+        { day: "Fri", time: "11:00–12:00", title: "Abdominal Pain" }
+      ],
       studyBlocks: [
         { day: "Sat", start: "12:00", end: "14:00", focus: "Lung Cancer", type: "notes", topicId: "lung-cancer", href: "topics/cardiovascular-and-resp/lung-cancer.html" },
         { day: "Sat", start: "14:30", end: "16:30", focus: "Cardiomyopathies", type: "notes", topicId: "cardiomyopathies", href: "topics/cardiovascular-and-resp/cardiomyopathies.html" },

@@ -323,7 +323,8 @@
   }
 
   function updateGoalsSummary() {
-    var heading = document.getElementById("tt-goals-heading");
+    var heading = document.getElementById("tt-goals-heading") ||
+      document.querySelector(".tt-goals-details summary strong");
     if (!heading) return;
     var stats = goalStats();
     heading.textContent = stats.done + " / " + stats.total + " topics completed";

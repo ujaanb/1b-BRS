@@ -1918,6 +1918,21 @@ img {
   list-style: none;
   display: grid;
   gap: 0.15rem;
+  position: relative;
+  padding-right: 2rem;
+}
+
+.tt-goals-details summary::after {
+  content: "▸";
+  position: absolute;
+  right: 0.2rem;
+  top: 0.55rem;
+  color: var(--teal-deep);
+  font-size: 1.1rem;
+}
+
+.tt-goals-details[open] summary::after {
+  content: "▾";
 }
 
 .tt-goals-details summary::-webkit-details-marker {
